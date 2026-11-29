@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>The sexiest — Rencontres VIP & Sexting Privé en Europe</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts : Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09080c',
+            charcoal: '#121018',
+            cardbg: '#181520',
+            champagne: '#d4af37',
+            champagnelight: '#f3d58d',
+            crimson: '#e11d48',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #09080c;
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    /* Dégradé Or Champagne avec propriété standard background-clip */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #f5e1a4 0%, #d4af37 50%, #aa8220 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .glass-panel {
+      background: rgba(24, 21, 32, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 5vw, 3.75rem);
+      line-height: 1.12;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.6; }
+    }
+    .live-dot {
+      animation: pulseDot 1.8s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-champagne selection:text-obsidian">
+
+  <!-- ==================== 1. ÉCRAN DE VÉRIFICATION 18+ ==================== -->
+  <div id="ageGate" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-obsidian/95 backdrop-blur-xl" style="min-height: 100dvh;">
+    <div class="glass-panel max-w-md w-full rounded-3xl p-6 sm:p-8 text-center shadow-2xl border border-champagne/30">
+      <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-champagne/20 to-crimson/20 border border-champagne/40 flex items-center justify-center">
+        <span class="font-serif text-2xl font-bold text-champagnelight">18+</span>
+      </div>
+      <p class="text-xs uppercase tracking-[0.25em] text-champagne font-semibold mb-2">Accès Réservé aux Adultes</p>
+      <h1 class="font-serif text-3xl sm:text-4xl font-bold mb-3 text-gold-gradient">The sexiest</h1>
+      <p class="text-sm text-slate-300 leading-relaxed mb-6">
+        Cette plateforme européenne privée est strictement réservée aux personnes majeures (18 ans et plus). En entrant, vous confirmez votre majorité et acceptez nos règles de courtoisie et de confidentialité.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-3">
+        <button type="button" id="btnEnterSite" class="flex-1 min-h-[48px] px-5 py-3 rounded-xl bg-gradient-to-r from-champagne to-champagnelight text-obsidian font-bold text-sm hover:brightness-110 active:scale-[0.98] transition cursor-pointer">
+          J'ai 18 ans ou plus
+        </button>
+        <button type="button" id="btnLeaveSite" class="min-h-[48px] px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 font-medium text-sm border border-white/10 transition cursor-pointer">
+          Quitter le site
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Écran affiché si l'utilisateur clique sur Quitter -->
+  <div id="exitScreen" class="hidden fixed inset-0 z-50 flex items-center justify-center p-6 bg-obsidian text-center">
+    <div class="max-w-md">
+      <h2 class="font-serif text-2xl font-bold text-white mb-3">Accès refusé</h2>
+      <p class="text-slate-400 text-sm mb-6">Vous devez être majeur(e) pour accéder au catalogue privé The sexiest.</p>
+      <button type="button" id="btnReopenGate" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white text-sm font-medium cursor-pointer">
+        Revenir à la vérification
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 2. EN-TÊTE NAVIGATION ==================== -->
+  <header class="sticky top-0 z-30 glass-panel border-b border-white/10" style="padding-top: env(safe-area-inset-top);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Logo -->
+      <button type="button" id="btnLogoReset" class="flex items-center gap-2.5 text-left group cursor-pointer focus:outline-none">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-champagne to-crimson flex items-center justify-center shadow-lg shadow-crimson/20">
+          <svg class="w-5 h-5 text-obsidian" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 8.5L22 9.2L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.2L9.2 8.5L12 2Z"/></svg>
+        </div>
+        <div>
+          <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-gold-gradient block leading-none">The sexiest</span>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-slate-400 hidden sm:block mt-0.5">Europe VIP & Live Privé</span>
+        </div>
+      </button>
+
+      <!-- Navigation Desktop -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <button type="button" id="navCatalog" class="text-slate-200 hover:text-champagnelight transition cursor-pointer">Modèles Europe</button>
+        <button type="button" id="navSexting" class="flex items-center gap-2 text-slate-200 hover:text-rose-400 transition cursor-pointer">
+          <span class="w-2 h-2 rounded-full bg-crimson live-dot"></span>
+          Sexting Live
+        </button>
+        <button type="button" id="navReviews" class="text-slate-200 hover:text-champagnelight transition cursor-pointer">Avis Clients</button>
+        <button type="button" id="navRules" class="text-slate-200 hover:text-champagnelight transition cursor-pointer">Confidentialité</button>
+      </nav>
+
+      <!-- Actions Droite -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button type="button" id="btnOpenFavorites" class="relative min-h-[42px] px-3 sm:px-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center gap-2 text-sm text-slate-200 transition cursor-pointer" title="Mes Favoris">
+          <svg class="w-4 h-4 text-crimson" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <span class="hidden sm:inline">Favoris</span>
+          <span id="favCountBadge" class="px-1.5 py-0.5 text-xs font-bold rounded-full bg-crimson text-white">0</span>
+        </button>
+
+        <button type="button" id="btnApplyModel" class="min-h-[42px] px-3.5 sm:px-4 rounded-xl bg-gradient-to-r from-champagne to-champagnelight text-obsidian font-semibold text-xs sm:text-sm hover:brightness-110 active:scale-[0.98] transition cursor-pointer">
+          Devenir Modèle
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 3. HERO BANNER ==================== -->
+  <section class="relative overflow-hidden border-b border-white/10">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(212,175,55,0.14),_transparent_55%),radial-gradient(ellipse_at_bottom_left,_rgba(225,29,72,0.14),_transparent_55%)] pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 relative">
+      <div class="max-w-3xl">
+        <!-- Badge exact demandé -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-champagne/30 text-champagnelight text-xs font-medium mb-4">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot shrink-0"></span>
+          <span>Modèles vérifiées • Sexting fluide et instantané & Rencontre 100% garantie</span>
+        </div>
+        <h2 class="font-serif hero-title font-bold text-white mb-4">
+          Rencontres d'exception & <span class="text-gold-gradient italic">Sexting Privé</span> en Europe.
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-7 max-w-2xl">
+          Parcourez les galeries photos de nos modèles vérifiées à travers toute l'Europe, réservez un rendez-vous privé ou démarrez un échange confidentiel instantané.
+        </p>
+
+        <div class="flex flex-wrap gap-3">
+          <button type="button" id="heroBtnBrowse" class="min-h-[46px] px-6 py-3 rounded-xl bg-gradient-to-r from-champagne to-champagnelight text-obsidian font-bold text-sm hover:brightness-110 transition cursor-pointer">
+            Explorer les modèles
+          </button>
+          <button type="button" id="heroBtnSexting" class="min-h-[46px] px-6 py-3 rounded-xl bg-crimson/20 hover:bg-crimson/30 text-rose-200 border border-crimson/40 font-semibold text-sm flex items-center gap-2 transition cursor-pointer">
+            <span class="w-2 h-2 rounded-full bg-crimson live-dot"></span>
+            Sessions Sexting Live
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. BARRE DE RECHERCHE & FILTRES EUROPE ==================== -->
+  <section id="catalogSection" class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-8 pb-4">
+    <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-4">
+      <!-- Ligne 1 : Recherche + Tri -->
+      <div class="flex flex-col sm:flex-row gap-3">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Rechercher un prénom, une ville d'Europe, une prestation..."
+            class="w-full min-h-[44px] pl-10 pr-4 rounded-xl bg-obsidian/80 border border-white/10 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-champagne transition"
+          />
+        </div>
+
+        <div class="flex items-center gap-2">
+          <label for="sortSelect" class="text-xs text-slate-400 whitespace-nowrap hidden sm:inline">Trier :</label>
+          <select id="sortSelect" class="min-h-[44px] px-3.5 rounded-xl bg-obsidian/80 border border-white/10 text-sm text-slate-200 focus:outline-none focus:border-champagne cursor-pointer">
+            <option value="featured">Recommandées</option>
+            <option value="price-asc">Tarif croissant (€)</option>
+            <option value="price-desc">Tarif décroissant (€)</option>
+            <option value="rating">Meilleures notes</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Ligne 2 : Filtres par statut -->
+      <div class="flex flex-wrap items-center gap-2 pt-1">
+        <span class="text-xs uppercase tracking-wider text-slate-400 mr-1">Disponibilité :</span>
+        <button type="button" data-status="all" class="status-btn min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-champagne text-obsidian transition cursor-pointer">
+          Toutes
+        </button>
+        <button type="button" data-status="available" class="status-btn min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition cursor-pointer">
+          Disponibles maintenant
+        </button>
+        <button type="button" data-status="sexting" class="status-btn min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 text-rose-300 border border-crimson/30 transition cursor-pointer">
+          Sexting Live en ligne
+        </button>
+      </div>
+
+      <!-- Ligne 3 : Filtres par villes d'Europe uniquement -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <span class="text-xs uppercase tracking-wider text-slate-400 shrink-0 mr-1">Europe :</span>
+        <button type="button" data-city="all" class="city-btn shrink-0 min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-obsidian transition cursor-pointer">Toutes</button>
+        <button type="button" data-city="Paris" class="city-btn shrink-0 min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition cursor-pointer">Paris</button>
+        <button type="button" data-city="Genève" class="city-btn shrink-0 min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition cursor-pointer">Genève</button>
+        <button type="button" data-city="Bruxelles" class="city-btn shrink-0 min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition cursor-pointer">Bruxelles</button>
+        <button type="button" data-city="Monaco" class="city-btn shrink-0 min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition cursor-pointer">Monaco</button>
+        <button type="button" data-city="Milan" class="city-btn shrink-0 min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition cursor-pointer">Milan</button>
+        <button type="button" data-city="Madrid" class="city-btn shrink-0 min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition cursor-pointer">Madrid</button>
+        <button type="button" data-city="Londres" class="city-btn shrink-0 min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition cursor-pointer">Londres</button>
+        <button type="button" data-city="Lyon" class="city-btn shrink-0 min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition cursor-pointer">Lyon</button>
+      </div>
+    </div>
+
+    <!-- Compteur de résultats -->
+    <div class="flex items-center justify-between mt-5 mb-2">
+      <p id="resultsCounter" class="text-sm text-slate-300 font-medium">Chargement des modèles...</p>
+      <button type="button" id="btnResetFilters" class="hidden text-xs text-champagnelight hover:underline cursor-pointer">
+        Réinitialiser les filtres
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== 5. GRILLE DES MODÈLES (CARROUSEL 3 PHOTOS) ==================== -->
+  <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-12 flex-1">
+    <div id="modelsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
+      <!-- Généré dynamiquement par JS -->
+    </div>
+
+    <!-- État vide -->
+    <div id="emptyState" class="hidden glass-panel rounded-3xl p-10 text-center max-w-lg mx-auto my-8">
+      <p class="font-serif text-2xl text-white mb-2">Aucun profil trouvé</p>
+      <p class="text-sm text-slate-400 mb-6">Essayez de modifier votre recherche ou de réinitialiser les filtres de ville et de disponibilité.</p>
+      <button type="button" id="btnEmptyReset" class="min-h-[44px] px-6 py-2.5 rounded-xl bg-champagne text-obsidian font-bold text-sm hover:brightness-110 transition cursor-pointer">
+        Afficher tous les modèles
+      </button>
+    </div>
+  </main>
+
+  <!-- ==================== 6. SECTION AVIS CLIENTS VÉRIFIÉS ==================== -->
+  <section id="reviewsSection" class="border-t border-white/10 bg-charcoal/50 py-14 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-champagne font-semibold">Confiance & Sérénité</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-1.5">Avis Clients Vérifiés</h2>
+          <p class="text-sm text-slate-400 mt-2 max-w-xl">
+            Retours authentiques de membres ayant réservé un rendez-vous ou profité d'une session privée en Europe sur The sexiest.
+          </p>
+        </div>
+        <div class="glass-panel px-4 py-3 rounded-2xl flex items-center gap-3 self-start md:self-auto border border-champagne/30">
+          <div class="text-amber-300 text-lg font-bold">★★★★★</div>
+          <div class="text-xs">
+            <span class="text-white font-bold block">4.9 / 5 de satisfaction</span>
+            <span class="text-slate-400">Basé sur +1 420 expériences vérifiées</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="globalReviewsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Généré dynamiquement par JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. PIED DE PAGE ==================== -->
+  <footer class="border-t border-white/10 bg-charcoal/95 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-white/10">
+        <div>
+          <span class="font-serif text-2xl font-bold text-gold-gradient">The sexiest</span>
+          <p class="text-xs text-slate-400 mt-1 max-w-md">
+            Plateforme européenne de mise en relation privée entre adultes consentants. Toutes les rencontres et sessions en direct sont soumises au respect mutuel et à une confidentialité absolue.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 text-xs">
+          <button type="button" data-info="privacy" class="info-modal-btn px-3.5 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition cursor-pointer">Confidentialité & Discrétion</button>
+          <button type="button" data-info="terms" class="info-modal-btn px-3.5 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition cursor-pointer">Conditions 18+</button>
+          <button type="button" data-info="safety" class="info-modal-btn px-3.5 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition cursor-pointer">Charte Anti-Abus</button>
+          <button type="button" data-info="support" class="info-modal-btn px-3.5 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition cursor-pointer">Support Conciergerie</button>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+        <p>© 2026 The sexiest Europe. Réservé exclusivement aux adultes (18+).</p>
+        <p>Protection intégrale des coordonnées personnelles des modèles.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 8. MODALE FICHE MODÈLE (CARROUSEL + AVIS + WHATSAPP ANONYME) ==================== -->
+  <div id="bookingModal" class="hidden fixed inset-0 z-40 flex items-end md:items-center justify-center bg-black/80 backdrop-blur-sm p-0 md:p-4" style="min-height: 100dvh;">
+    <div class="glass-panel w-full max-w-4xl max-h-[92dvh] md:max-h-[90vh] rounded-t-3xl md:rounded-3xl overflow-hidden flex flex-col border border-white/15 shadow-2xl">
+      <!-- En-tête Modale -->
+      <div class="flex items-center justify-between px-5 py-4 border-b border-white/10 bg-charcoal/90 shrink-0">
+        <div class="flex items-center gap-3">
+          <span id="modalStatusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          <h3 id="modalModelTitle" class="font-serif text-xl sm:text-2xl font-bold text-white">Profil</h3>
+          <span id="modalModelCity" class="text-xs px-2.5 py-1 rounded-full bg-white/10 text-slate-300">Ville</span>
+        </div>
+        <button type="button" id="btnCloseBookingModal" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition cursor-pointer" aria-label="Fermer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Corps Modale défilant -->
+      <div class="overflow-y-auto p-5 sm:p-6 space-y-6 flex-1">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <!-- Colonne gauche : Carrousel Photo + Bio + Avis du modèle -->
+          <div class="md:col-span-5 space-y-4">
+            <div class="relative aspect-[4/5] rounded-2xl overflow-hidden border border-white/10 bg-charcoal select-none">
+              <img id="modalModelImg" src="" alt="" class="w-full h-full object-cover transition duration-300" />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent pointer-events-none"></div>
+
+              <!-- Flèches de navigation carrousel modale -->
+              <button type="button" id="modalPrevPhoto" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-obsidian/75 hover:bg-obsidian text-white border border-white/15 flex items-center justify-center transition cursor-pointer" aria-label="Photo précédente">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <button type="button" id="modalNextPhoto" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-obsidian/75 hover:bg-obsidian text-white border border-white/15 flex items-center justify-center transition cursor-pointer" aria-label="Photo suivante">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+
+              <!-- Points indicateurs -->
+              <div id="modalPhotoDots" class="absolute top-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-obsidian/65 backdrop-blur-md"></div>
+
+              <!-- Tarif & Note -->
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between pointer-events-none">
+                <span id="modalModelRate" class="px-3 py-1 rounded-lg bg-obsidian/90 border border-champagne/40 text-champagnelight font-bold text-sm">200 € / h</span>
+                <span id="modalModelRating" class="px-2.5 py-1 rounded-lg bg-obsidian/90 text-xs text-amber-300 font-semibold">★ 4.9</span>
+              </div>
+            </div>
+
+            <p id="modalModelBio" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+            <div id="modalModelTags" class="flex flex-wrap gap-1.5"></div>
+
+            <!-- Avis clients récents sur ce modèle -->
+            <div class="p-3.5 rounded-2xl bg-obsidian/75 border border-white/10 space-y-2.5">
+              <p class="text-xs uppercase tracking-wider text-champagne font-semibold">Derniers avis sur ce profil</p>
+              <div id="modalModelReviewsList" class="space-y-2.5"></div>
+            </div>
+          </div>
+
+          <!-- Colonne droite : Choix RDV ou Sexting + Redirection WhatsApp sans numéro exposé -->
+          <div class="md:col-span-7 space-y-5">
+            <!-- Onglets Mode -->
+            <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-obsidian/90 border border-white/10">
+              <button type="button" id="tabRdv" class="min-h-[44px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-champagne text-obsidian transition cursor-pointer">
+                Prendre Rendez-vous
+              </button>
+              <button type="button" id="tabSexting" class="min-h-[44px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition cursor-pointer">
+                Sexting Live WhatsApp
+              </button>
+            </div>
+
+            <!-- Options dynamiques (Forfaits en Euros) -->
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-slate-400 mb-2.5 font-semibold" id="packageLabel">
+                Choisissez votre formule (Tarifs en €) :
+              </label>
+              <div id="packageOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <!-- Généré par JS -->
+              </div>
+            </div>
+
+            <!-- Options spécifiques RDV (Lieu & Créneau) -->
+            <div id="rdvExtraFields" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="rdvLocationSelect" class="block text-xs text-slate-400 mb-1.5">Lieu souhaité</label>
+                <select id="rdvLocationSelect" class="w-full min-h-[42px] px-3 rounded-xl bg-obsidian border border-white/10 text-sm text-white focus:outline-none focus:border-champagne cursor-pointer">
+                  <option value="À mon hôtel / domicile">À mon hôtel / domicile</option>
+                  <option value="Appartement privé du modèle">Appartement privé du modèle</option>
+                  <option value="Dîner au restaurant puis privé">Dîner au restaurant puis privé</option>
+                </select>
+              </div>
+              <div>
+                <label for="rdvTimeSelect" class="block text-xs text-slate-400 mb-1.5">Créneau souhaité</label>
+                <select id="rdvTimeSelect" class="w-full min-h-[42px] px-3 rounded-xl bg-obsidian border border-white/10 text-sm text-white focus:outline-none focus:border-champagne cursor-pointer">
+                  <option value="Dès que possible (dans l'heure)">Dès que possible (dans l'heure)</option>
+                  <option value="Ce soir à 21h00">Ce soir à 21h00</option>
+                  <option value="Ce soir à 23h00">Ce soir à 23h00</option>
+                  <option value="Demain en soirée">Demain en soirée</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Note optionnelle -->
+            <div>
+              <label for="clientNoteInput" class="block text-xs text-slate-400 mb-1.5">Votre prénom ou préférence (optionnel)</label>
+              <input type="text" id="clientNoteInput" placeholder="Ex: Julien, hôtel Ritz..." class="w-full min-h-[42px] px-3.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-champagne" />
+            </div>
+
+            <!-- Bandeau de confidentialité (Sans numéro affiché) -->
+            <div class="p-3.5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-emerald-300">Connexion WhatsApp Chiffrée & Anonyme</p>
+                <p class="text-[11px] text-slate-300 mt-0.5">
+                  Pour protéger l'identité du modèle, son numéro reste masqué. Vous serez redirigé(e) automatiquement vers une ligne privée disponible.
+                </p>
+              </div>
+            </div>
+
+            <!-- Aperçu du message WhatsApp -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs text-slate-400">Message WhatsApp pré-rempli :</span>
+                <button type="button" id="btnCopyWhatsappMsg" class="text-xs text-champagnelight hover:underline font-medium cursor-pointer">
+                  Copier le message
+                </button>
+              </div>
+              <textarea id="whatsappPreviewText" rows="3" readonly class="w-full p-3 rounded-xl bg-obsidian/90 border border-white/10 text-xs text-slate-300 leading-relaxed focus:outline-none"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barre d'action fixe en bas de la modale -->
+      <div class="p-4 sm:px-6 border-t border-white/10 bg-charcoal flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0" style="padding-bottom: calc(1rem + env(safe-area-inset-bottom));">
+        <div class="text-center sm:text-left">
+          <span class="text-xs text-slate-400 block">Total sélectionné</span>
+          <span id="modalTotalPrice" class="text-lg font-bold text-champagnelight">200 €</span>
+        </div>
+        <a id="btnLaunchWhatsapp" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-obsidian font-bold text-sm flex items-center justify-center gap-2.5 shadow-lg shadow-[#25D366]/20 transition cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.332 4.986L2 22l5.184-1.359a9.93 9.93 0 0 0 4.847 1.258h.004c5.515 0 9.968-4.453 9.968-9.969 0-2.663-1.037-5.167-2.92-7.05A9.903 9.903 0 0 0 12.031 2zm5.821 14.281c-.246.691-1.434 1.32-1.988 1.402-.512.076-1.158.109-1.869-.117-.432-.137-.986-.32-1.695-.627-2.982-1.287-4.93-4.291-5.078-4.488-.148-.197-1.213-1.613-1.213-3.078 0-1.465.768-2.186 1.041-2.484.273-.299.596-.373.795-.373.199 0 .398.002.572.01.184.009.43-.07.672.514.248.598.844 2.061.918 2.211.074.148.123.322.025.52-.099.197-.148.32-.297.494-.148.174-.312.388-.445.521-.148.148-.303.309-.13.605.174.297.771 1.273 1.656 2.062 1.139 1.016 2.098 1.33 2.395 1.479.297.148.471.123.645-.074.174-.199.744-.867.943-1.166.197-.297.396-.248.668-.148.273.099 1.734.818 2.031.967.297.148.496.223.57.346.074.125.074.719-.172 1.41z"/></svg>
+          Continuer sur WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 9. TIROIR FAVORIS ==================== -->
+  <div id="favoritesDrawer" class="hidden fixed inset-0 z-40 flex justify-end bg-black/75 backdrop-blur-sm">
+    <div class="glass-panel w-full max-w-md h-full flex flex-col border-l border-white/15 shadow-2xl">
+      <div class="p-5 border-b border-white/10 flex items-center justify-between">
+        <h3 class="font-serif text-xl font-bold text-white">Mes Modèles Favoris</h3>
+        <button type="button" id="btnCloseFavorites" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="favoritesListContainer" class="p-5 space-y-3 overflow-y-auto flex-1">
+        <!-- Généré par JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 10. MODALE CANDIDATURE MODÈLE ==================== -->
+  <div id="applyModal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="glass-panel max-w-lg w-full rounded-3xl p-6 border border-champagne/30 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-2xl font-bold text-gold-gradient">Rejoindre The sexiest</h3>
+        <button type="button" id="btnCloseApply" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-300">
+        Vous êtes modèle indépendante en Europe et souhaitez proposer vos rendez-vous ou sessions Sexting VIP avec protection totale de votre numéro ?
+      </p>
+      <div class="space-y-3">
+        <input type="text" id="applyName" placeholder="Votre prénom / nom de scène" class="w-full min-h-[44px] px-3.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white" />
+        <div class="grid grid-cols-2 gap-3">
+          <input type="number" id="applyAge" min="18" max="60" placeholder="Âge (18+)" class="w-full min-h-[44px] px-3.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white" />
+          <input type="text" id="applyCity" placeholder="Ville en Europe (ex: Paris)" class="w-full min-h-[44px] px-3.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white" />
+        </div>
+        <select id="applyService" class="w-full min-h-[44px] px-3.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white">
+          <option value="Rendez-vous VIP + Sexting Live">Rendez-vous VIP + Sexting Live</option>
+          <option value="Uniquement Sexting Live à distance">Uniquement Sexting Live à distance</option>
+          <option value="Uniquement Rendez-vous VIP">Uniquement Rendez-vous VIP</option>
+        </select>
+      </div>
+      <button type="button" id="btnSubmitApply" class="w-full min-h-[46px] rounded-xl bg-gradient-to-r from-champagne to-champagnelight text-obsidian font-bold text-sm hover:brightness-110 transition cursor-pointer">
+        Envoyer ma candidature sur WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 11. MODALE INFORMATIONS LÉGALES ==================== -->
+  <div id="infoModal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="glass-panel max-w-lg w-full rounded-3xl p-6 border border-white/15 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="infoModalTitle" class="font-serif text-xl font-bold text-champagnelight">Information</h3>
+        <button type="button" id="btnCloseInfo" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="infoModalBody" class="text-sm text-slate-300 leading-relaxed space-y-2"></div>
+      <button type="button" id="btnOkInfo" class="w-full min-h-[42px] rounded-xl bg-white/10 hover:bg-white/15 text-white text-sm font-semibold cursor-pointer">
+        Compris
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast de notification -->
+  <div id="toastNotification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-charcoal border border-champagne/40 text-xs sm:text-sm text-champagnelight shadow-xl opacity-0 pointer-events-none transition-opacity duration-200">
+    Notification
+  </div>
+
+  <!-- ==================== SCRIPT INTERACTIF COMPLET ==================== -->
+  <script>
+    (function () {
+      // 1. DONNÉES DES MODÈLES (UNIQUEMENT EN EUROPE, 3 PHOTOS DÉFILABLES + AVIS CLIENTS)
+      const MODELS = [
+        {
+          id: 'clara',
+          name: 'Clara',
+          age: 24,
+          city: 'Paris',
+          rate: 220,
+          rating: 4.9,
+          available: true,
+          sextingLive: true,
+          bio: "Élégante, pétillante et spontanée au cœur de Paris (8e). Disponible pour des dîners raffinés ou des sessions privées très intimes.",
+          tags: ['Dîner VIP', 'Sexting Live', 'Vidéo privée', 'FR / EN'],
+          photos: [
+            'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80',
+            'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80',
+            'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80'
+          ],
+          reviews: [
+            { author: 'Laurent M.', date: 'Il y a 2 jours', rating: 5, text: 'Rencontre magique à Paris, exactement conforme aux photos. Très douce et ponctuelle.' },
+            { author: 'Marc-Antoine', date: 'Il y a 1 semaine', rating: 5, text: 'Session Sexting Live incroyable, réactive et très complice.' }
+          ]
+        },
+        {
+          id: 'elena',
+          name: 'Elena',
+          age: 26,
+          city: 'Genève',
+          rate: 280,
+          rating: 5.0,
+          available: true,
+          sextingLive: true,
+          bio: "Mannequin photo basée à Genève. J'apprécie les hommes courtois pour des moments d'exception en hôtel 5 étoiles ou en direct.",
+          tags: ['Escort VIP', 'Sexting Live', 'Hôtel de luxe', 'FR / IT / EN'],
+          photos: [
+            'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=800&q=80',
+            'https://images.unsplash.com/photo-1503104834685-7205e8607eb9?auto=format&fit=crop&w=800&q=80',
+            'https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=800&q=80'
+          ],
+          reviews: [
+            { author: 'Olivier D.', date: 'Il y a 3 jours', rating: 5, text: 'Classe naturelle irréprochable à Genève. Soirée inoubliable.' },
+            { author: 'Sébastien K.', date: 'Il y a 2 semaines', rating: 5, text: 'Une vraie perle, discrétion totale garantie.' }
+          ]
+        },
+        {
+          id: 'sofia',
+          name: 'Sofia',
+          age: 25,
+          city: 'Bruxelles',
+          rate: 190,
+          rating: 4.9,
+          available: true,
+          sextingLive: true,
+          bio: "Charme envoûtant à Bruxelles (Avenue Louise). Disponible pour un rendez-vous complice ou une session WhatsApp torride.",
+          tags: ['Sexting Live', 'GFE', 'Appels vidéo', 'Discrétion 100%'],
+          photos: [
+            'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80',
+            'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80',
+            'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=800&q=80'
+          ],
+          reviews: [
+            { author: 'Nicolas B.', date: 'Hier', rating: 5, text: 'Communication ultra fluide et moment très intense à Bruxelles.' },
+            { author: 'Damien R.', date: 'Il y a 10 jours', rating: 5, text: 'Sourire magnifique et très à l’écoute.' }
+          ]
+        },
+        {
+          id: 'valentina',
+          name: 'Valentina',
+          age: 24,
+          city: 'Monaco',
+          rate: 320,
+          rating: 5.0,
+          available: true,
+          sextingLive: false,
+          bio: "Élégance méditerranéenne à Monte-Carlo. Soirées privées, escapades sur la Côte d'Azur et moments privilégiés sur réservation.",
+          tags: ['Monte-Carlo VIP', 'Soirée Yacht', 'Dîner étoilé', 'IT / FR / EN'],
+          photos: [
+            'https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?auto=format&fit=crop&w=800&q=80',
+            'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80',
+            'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=800&q=80'
+          ],
+          reviews: [
+            { author: 'Alexandre V.', date: 'Il y a 4 jours', rating: 5, text: 'Raffinée, cultivée et sublime. Le top sur Monaco.' }
+          ]
+        },
+        {
+          id: 'giulia',
+          name: 'Giulia',
+          age: 23,
+          city: 'Milan',
+          rate: 210,
+          rating: 4.8,
+          available: false,
+          sextingLive: true,
+          bio: "Italienne passionnée au cœur de Milan. Connectée en direct ce soir pour vos fantasmes en chat, vocaux et vidéos privées.",
+          tags: ['Sexting Live', 'Vocaux ASMR', 'Vidéo sur-mesure', 'IT / FR'],
+          photos: [
+            'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80',
+            'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80',
+            'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80'
+          ],
+          reviews: [
+            { author: 'Matteo L.', date: 'Il y a 5 jours', rating: 5, text: 'Une énergie incroyable en vidéo privée, 100% authentique.' }
+          ]
+        },
+        {
+          id: 'camila',
+          name: 'Camila',
+          age: 25,
+          city: 'Madrid',
+          rate: 185,
+          rating: 4.9,
+          available: true,
+          sextingLive: true,
+          bio: "Solaires courbes et tempérament de feu à Madrid (Salamanca). Rencontres en hôtel ou complicité immédiate en ligne.",
+          tags: ['Madrid Centre', 'Sexting Live', 'Massage sensuel', 'ES / FR / EN'],
+          photos: [
+            'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80',
+            'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80',
+            'https://images.unsplash.com/photo-1503104834685-7205e8607eb9?auto=format&fit=crop&w=800&q=80'
+          ],
+          reviews: [
+            { author: 'Carlos G.', date: 'Il y a 6 jours', rating: 5, text: 'Ponctuelle, souriante et encore plus belle en vrai.' }
+          ]
+        },
+        {
+          id: 'victoria',
+          name: 'Victoria',
+          age: 26,
+          city: 'Londres',
+          rate: 260,
+          rating: 4.9,
+          available: true,
+          sextingLive: true,
+          bio: "Sophistiquée et espiègle à Londres (Mayfair / Kensington). Je vous reçois en toute discrétion ou vous rejoins sur WhatsApp.",
+          tags: ['Mayfair VIP', 'Sexting Live', 'GFE', 'EN / FR'],
+          photos: [
+            'https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=800&q=80',
+            'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80',
+            'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80'
+          ],
+          reviews: [
+            { author: 'Arthur P.', date: 'Il y a 1 semaine', rating: 5, text: 'Service irréprochable à Londres, accueil chaleureux et discret.' }
+          ]
+        },
+        {
+          id: 'chloe',
+          name: 'Chloé',
+          age: 22,
+          city: 'Lyon',
+          rate: 180,
+          rating: 4.8,
+          available: true,
+          sextingLive: true,
+          bio: "Douce et spontanée à Lyon (Presqu'île). Toujours partante pour un verre improvisé ou un moment coquin en ligne.",
+          tags: ['Lyon Centre', 'Sexting Live', 'GFE', 'Spontanée'],
+          photos: [
+            'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80',
+            'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80',
+            'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80'
+          ],
+          reviews: [
+            { author: 'Julien T.', date: 'Il y a 3 jours', rating: 5, text: 'Super feeling dès les premières minutes, je recommande sans hésiter.' }
+          ]
+        }
+      ];
+
+      // Avis clients généraux affichés sur la page d'accueil
+      const GLOBAL_REVIEWS = [
+        {
+          author: 'Henri B.',
+          city: 'Paris',
+          modelName: 'Clara',
+          service: 'Rendez-vous VIP (2h)',
+          rating: 5,
+          comment: "Site très sérieux. Les photos correspondent à 100 % et la mise en relation via WhatsApp s'est faite en moins de deux minutes sans aucune complication."
+        },
+        {
+          author: 'Maxime R.',
+          city: 'Genève',
+          modelName: 'Elena',
+          service: 'Dîner + Privé',
+          rating: 5,
+          comment: "Discrétion irréprochable. J'apprécie particulièrement que la confidentialité soit prise au sérieux et que les tarifs en euros soient clairs dès le départ."
+        },
+        {
+          author: 'Thomas K.',
+          city: 'Bruxelles',
+          modelName: 'Sofia',
+          service: 'Sexting Live (30 min)',
+          rating: 5,
+          comment: "Expérience en direct bluffante avec Sofia. Aucune mauvaise surprise, modèle authentique et très complice."
+        },
+        {
+          author: 'Antoine D.',
+          city: 'Lyon',
+          modelName: 'Chloé',
+          service: 'Rendez-vous 1h',
+          rating: 5,
+          comment: "Première réservation sur The sexiest et tout s'est déroulé avec beaucoup de respect et de ponctualité. Je reviendrai."
+        },
+        {
+          author: 'Luca M.',
+          city: 'Milan',
+          modelName: 'Giulia',
+          service: 'Pack VIP Illimité 1h',
+          rating: 5,
+          comment: "Qualité au rendez-vous, interface fluide sur téléphone et contact immédiat sur WhatsApp."
+        },
+        {
+          author: 'Guillaume S.',
+          city: 'Monaco',
+          modelName: 'Valentina',
+          service: 'Soirée privée',
+          rating: 5,
+          comment: "Une sélection européenne vraiment haut de gamme. Valentina est d'une élégance rare."
+        }
+      ];
+
+      // Pool interne de numéros WhatsApp aléatoires (jamais affichés à l'écran)
+      const RANDOM_WHATSAPP_POOL = [
+        '33756891422',
+        '33644927108',
+        '41796128430',
+        '32470581964',
+        '393478291045',
+        '34612948371',
+        '447700900412'
+      ];
+
+      const SEXTING_PACKAGES = [
+        { id: 'sex-15', title: '15 min Chat + Photos', desc: 'Échange coquin + 3 photos live', price: 35 },
+        { id: 'sex-30', title: '30 min Vidéo & Vocaux', desc: 'Session interactive intense', price: 65 },
+        { id: 'sex-60', title: 'Pack VIP Illimité 1h', desc: 'Chat, vocaux & appel vidéo privé', price: 110 },
+        { id: 'sex-custom', title: 'Vidéo Personnalisée', desc: 'Scénario sur-mesure (5 min)', price: 50 }
+      ];
+
+      const INFO_CONTENT = {
+        privacy: {
+          title: 'Confidentialité & Discrétion Garantie',
+          body: '<p>Chez <strong>The sexiest</strong>, la protection de la vie privée est absolue : aucun numéro personnel n’est affiché publiquement sur les profils.</p><p>Les échanges WhatsApp sont routés automatiquement de manière confidentielle entre adultes consentants.</p>'
+        },
+        terms: {
+          title: 'Conditions Générales (18+)',
+          body: '<p>L’accès à la plateforme est strictement réservé aux personnes majeures (18 ans et plus).</p><p>The sexiest agit en tant que vitrine européenne de mise en relation privée. Tout comportement irrespectueux entraîne un blocage définitif.</p>'
+        },
+        safety: {
+          title: 'Charte Anti-Abus & Vérification',
+          body: '<p>Chaque modèle européenne est vérifiée avant publication de sa galerie photo. Les tarifs affichés en Euros (€) sont transparents.</p><p>Le consentement mutuel et la courtoisie sont obligatoires lors des rendez-vous comme lors des sessions Sexting Live.</p>'
+        },
+        support: {
+          title: 'Support Conciergerie Europe',
+          body: '<p>Besoin d’une recommandation personnalisée à Paris, Genève, Bruxelles ou Monaco ?</p><p>Notre équipe conciergerie vous accompagne 7j/7 de 10h à 02h.</p>'
+        }
+      };
+
+      // 2. ÉTAT DE L'APPLICATION
+      let state = {
+        city: 'all',
+        status: 'all',
+        search: '',
+        sort: 'featured',
+        favorites: [],
+        cardPhotoIndex: {}, // index photo par modèle sur la grille
+        activeModel: null,
+        modalPhotoIdx: 0,
+        modalMode: 'rdv',
+        selectedPackage: null,
+        assignedPhoneRaw: RANDOM_WHATSAPP_POOL[0]
+      };
+
+      // 3. UTILITAIRES
+      function showToast(msg) {
+        const toast = document.getElementById('toastNotification');
+        toast.textContent = msg;
+        toast.classList.remove('opacity-0');
+        toast.classList.add('opacity-100');
+        clearTimeout(window._toastTimer);
+        window._toastTimer = setTimeout(() => {
+          toast.classList.remove('opacity-100');
+          toast.classList.add('opacity-0');
+        }, 2500);
+      }
+
+      function pickRandomPhoneRaw() {
+        return RANDOM_WHATSAPP_POOL[Math.floor(Math.random() * RANDOM_WHATSAPP_POOL.length)];
+      }
+
+      function getRdvPackages(baseRate) {
+        return [
+          { id: 'rdv-1h', title: 'Rencontre 1 heure', desc: 'Moment complice & détente', price: baseRate },
+          { id: 'rdv-2h', title: 'Rencontre 2 heures', desc: 'Sans précipitation', price: Math.round(baseRate * 1.85) },
+          { id: 'rdv-dinner', title: 'Dîner + 2h Privé', desc: 'Soirée complète VIP', price: Math.round(baseRate * 2.6) },
+          { id: 'rdv-night', title: 'Nuit Complète VIP', desc: 'Jusqu’au petit matin', price: Math.round(baseRate * 4.5) }
+        ];
+      }
+
+      function copyTextSafe(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      // 4. RENDU DES AVIS CLIENTS GLOBAUX
+      function renderGlobalReviews() {
+        const container = document.getElementById('globalReviewsGrid');
+        container.innerHTML = GLOBAL_REVIEWS.map(rev => `
+          <div class="glass-panel rounded-2xl p-5 border border-white/10 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="text-amber-300 text-sm tracking-wider">★★★★★</span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[11px] font-medium text-emerald-300">
+                  ✓ Expérience vérifiée
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-200 leading-relaxed italic">« ${rev.comment} »</p>
+            </div>
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+              <div>
+                <span class="font-bold text-white block">${rev.author} • ${rev.city}</span>
+                <span class="text-slate-400">Avec <strong class="text-champagnelight">${rev.modelName}</strong> (${rev.service})</span>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // 5. RENDU DE LA GRILLE DES MODÈLES (AVEC CARROUSEL MULTI-PHOTOS)
+      function renderModels() {
+        const grid = document.getElementById('modelsGrid');
+        const emptyState = document.getElementById('emptyState');
+        const counter = document.getElementById('resultsCounter');
+        const resetBtn = document.getElementById('btnResetFilters');
+
+        let filtered = MODELS.filter(m => {
+          if (state.city !== 'all' && m.city !== state.city) return false;
+          if (state.status === 'available' && !m.available) return false;
+          if (state.status === 'sexting' && !m.sextingLive) return false;
+          if (state.search.trim() !== '') {
+            const q = state.search.toLowerCase();
+            const haystack = `${m.name} ${m.city} ${m.bio} ${m.tags.join(' ')}`.toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (state.sort === 'price-asc') {
+          filtered.sort((a, b) => a.rate - b.rate);
+        } else if (state.sort === 'price-desc') {
+          filtered.sort((a, b) => b.rate - a.rate);
+        } else if (state.sort === 'rating') {
+          filtered.sort((a, b) => b.rating - a.rating);
+        }
+
+        const hasFilters = state.city !== 'all' || state.status !== 'all' || state.search.trim() !== '';
+        resetBtn.classList.toggle('hidden', !hasFilters);
+
+        counter.textContent = `${filtered.length} modèle${filtered.length > 1 ? 's' : ''} vérifiée${filtered.length > 1 ? 's' : ''} en Europe`;
+
+        if (filtered.length === 0) {
+          grid.innerHTML = '';
+          emptyState.classList.remove('hidden');
+          return;
+        }
+
+        emptyState.classList.add('hidden');
+        grid.innerHTML = filtered.map(model => {
+          const isFav = state.favorites.includes(model.id);
+          const photoIdx = state.cardPhotoIndex[model.id] || 0;
+          const currentPhoto = model.photos[photoIdx] || model.photos[0];
+
+          return `
+            <article class="glass-panel rounded-3xl overflow-hidden flex flex-col group border border-white/10 hover:border-champagne/40 transition duration-300 shadow-lg">
+              <div class="relative aspect-[4/5] overflow-hidden bg-charcoal select-none">
+                <img id="card-img-${model.id}" src="${currentPhoto}" alt="${model.name} - Photo ${photoIdx + 1}" loading="lazy"
+                     onerror="this.src='https://placehold.co/600x750/181520/d4af37?text=${encodeURIComponent(model.name)}'"
+                     class="w-full h-full object-cover transition duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/15 to-transparent pointer-events-none"></div>
+
+                <!-- Contrôles Carrousel sur la carte -->
+                <button type="button" data-slide-id="${model.id}" data-dir="-1" class="btn-card-slide absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-obsidian/70 hover:bg-obsidian text-white border border-white/15 flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition cursor-pointer" aria-label="Photo précédente">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <button type="button" data-slide-id="${model.id}" data-dir="1" class="btn-card-slide absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-obsidian/70 hover:bg-obsidian text-white border border-white/15 flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition cursor-pointer" aria-label="Photo suivante">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+
+                <!-- Indicateurs points photos -->
+                <div class="absolute bottom-14 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2 py-1 rounded-full bg-obsidian/60 backdrop-blur-sm">
+                  ${model.photos.map((_, idx) => `
+                    <button type="button" data-dot-id="${model.id}" data-dot-idx="${idx}" class="btn-card-dot h-1.5 rounded-full transition-all cursor-pointer ${idx === photoIdx ? 'w-4 bg-champagnelight' : 'w-1.5 bg-white/50 hover:bg-white'}" aria-label="Voir photo ${idx + 1}"></button>
+                  `).join('')}
+                </div>
+
+                <!-- Badges Haut -->
+                <div class="absolute top-3 left-3 right-3 flex items-start justify-between gap-2 pointer-events-none">
+                  <div class="flex flex-col gap-1.5">
+                    ${model.available
+                      ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-obsidian/85 backdrop-blur-md text-[11px] font-semibold text-emerald-300 border border-emerald-500/30">
+                          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Disponible
+                        </span>`
+                      : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-obsidian/85 backdrop-blur-md text-[11px] font-medium text-slate-300 border border-white/10">
+                          Sur réservation
+                        </span>`
+                    }
+                    ${model.sextingLive
+                      ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-crimson/90 text-[11px] font-bold text-white shadow">
+                          <span class="w-1.5 h-1.5 rounded-full bg-white live-dot"></span>Sexting Live
+                        </span>`
+                      : ''
+                    }
+                  </div>
+
+                  <!-- Bouton Favori -->
+                  <button type="button" data-fav-id="${model.id}" class="btn-toggle-fav pointer-events-auto w-10 h-10 rounded-full bg-obsidian/80 hover:bg-obsidian backdrop-blur-md border border-white/15 flex items-center justify-center transition cursor-pointer" aria-label="Ajouter aux favoris">
+                    <svg class="w-4 h-4 ${isFav ? 'text-crimson fill-crimson' : 'text-white'}" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
+                      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- Infos Bas Photo -->
+                <div class="absolute bottom-3 left-3.5 right-3.5 flex items-end justify-between pointer-events-none">
+                  <div>
+                    <h3 class="font-serif text-2xl font-bold text-white leading-tight">${model.name}, <span class="text-lg font-normal text-slate-300">${model.age}</span></h3>
+                    <p class="text-xs text-slate-300 flex items-center gap-1 mt-0.5">
+                      <span>📍 ${model.city}</span>
+                      <span>•</span>
+                      <span class="text-amber-300 font-semibold">★ ${model.rating.toFixed(1)} (${model.reviews.length})</span>
+                    </p>
+                  </div>
+                  <div class="px-3 py-1 rounded-xl bg-obsidian/90 border border-champagne/40 text-champagnelight font-bold text-sm">
+                    ${model.rate} €<span class="text-[11px] font-normal text-slate-400">/h</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Corps Carte -->
+              <div class="p-4 flex-1 flex flex-col justify-between space-y-4">
+                <div>
+                  <p class="text-xs text-slate-300 line-clamp-2 leading-relaxed mb-3">${model.bio}</p>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${model.tags.slice(0, 3).map(t => `<span class="text-[11px] px-2 py-0.5 rounded-md bg-white/5 text-slate-300 border border-white/5">${t}</span>`).join('')}
+                  </div>
+                </div>
+
+                <!-- Boutons d'action -->
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                  <button type="button" data-model-id="${model.id}" data-mode="rdv" class="btn-open-modal min-h-[42px] px-3 py-2 rounded-xl bg-gradient-to-r from-champagne to-champagnelight text-obsidian font-bold text-xs hover:brightness-110 active:scale-[0.98] transition cursor-pointer">
+                    Prendre RDV
+                  </button>
+                  <button type="button" data-model-id="${model.id}" data-mode="sexting" class="btn-open-modal min-h-[42px] px-3 py-2 rounded-xl bg-crimson/20 hover:bg-crimson/30 text-rose-200 border border-crimson/40 font-semibold text-xs active:scale-[0.98] transition cursor-pointer">
+                    Sexting Live
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      // 6. GESTION DE LA MODALE DE RÉSERVATION / SEXTING
+      function updateModalCarousel() {
+        if (!state.activeModel) return;
+        const photos = state.activeModel.photos;
+        const img = document.getElementById('modalModelImg');
+        img.src = photos[state.modalPhotoIdx];
+        img.alt = `${state.activeModel.name} - Photo ${state.modalPhotoIdx + 1}`;
+
+        const dotsContainer = document.getElementById('modalPhotoDots');
+        dotsContainer.innerHTML = photos.map((_, idx) => `
+          <button type="button" data-modal-dot="${idx}" class="modal-dot-btn h-2 rounded-full transition-all cursor-pointer ${idx === state.modalPhotoIdx ? 'w-5 bg-champagnelight' : 'w-2 bg-white/50 hover:bg-white'}" aria-label="Photo ${idx + 1}"></button>
+        `).join('');
+      }
+
+      function openBookingModal(modelId, mode) {
+        const model = MODELS.find(m => m.id === modelId);
+        if (!model) return;
+
+        state.activeModel = model;
+        state.modalPhotoIdx = state.cardPhotoIndex[model.id] || 0;
+        state.modalMode = mode || 'rdv';
+        // Sélection silencieuse d'un numéro aléatoire (non affiché sur l'interface)
+        state.assignedPhoneRaw = pickRandomPhoneRaw();
+
+        document.getElementById('modalModelTitle').textContent = `${model.name}, ${model.age} ans`;
+        document.getElementById('modalModelCity').textContent = model.city;
+        document.getElementById('modalModelRate').textContent = `${model.rate} € / h`;
+        document.getElementById('modalModelRating').textContent = `★ ${model.rating.toFixed(1)}`;
+        document.getElementById('modalModelBio').textContent = model.bio;
+        document.getElementById('modalModelTags').innerHTML = model.tags
+          .map(t => `<span class="text-xs px-2.5 py-1 rounded-lg bg-white/5 text-slate-300 border border-white/10">${t}</span>`)
+          .join('');
+
+        // Avis individuels du modèle
+        document.getElementById('modalModelReviewsList').innerHTML = model.reviews
+          .map(r => `
+            <div class="text-xs border-b border-white/5 last:border-none pb-2 last:pb-0">
+              <div class="flex items-center justify-between text-slate-400 mb-0.5">
+                <span class="font-semibold text-white">${r.author} <span class="text-amber-300 ml-1">★★★★★</span></span>
+                <span class="text-[11px]">${r.date}</span>
+              </div>
+              <p class="text-slate-300 italic">« ${r.text} »</p>
+            </div>
+          `)
+          .join('');
+
+        updateModalCarousel();
+        setModalMode(state.modalMode);
+        document.getElementById('bookingModal').classList.remove('hidden');
+      }
+
+      function setModalMode(mode) {
+        state.modalMode = mode;
+        const tabRdv = document.getElementById('tabRdv');
+        const tabSexting = document.getElementById('tabSexting');
+        const rdvFields = document.getElementById('rdvExtraFields');
+        const pkgLabel = document.getElementById('packageLabel');
+
+        if (mode === 'rdv') {
+          tabRdv.className = 'min-h-[44px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-champagne text-obsidian transition cursor-pointer';
+          tabSexting.className = 'min-h-[44px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition cursor-pointer';
+          rdvFields.classList.remove('hidden');
+          pkgLabel.textContent = 'Choisissez votre durée de rendez-vous (Tarifs en €) :';
+          const pkgs = getRdvPackages(state.activeModel.rate);
+          state.selectedPackage = pkgs[0];
+          renderPackages(pkgs);
+        } else {
+          tabSexting.className = 'min-h-[44px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-crimson text-white transition cursor-pointer';
+          tabRdv.className = 'min-h-[44px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition cursor-pointer';
+          rdvFields.classList.add('hidden');
+          pkgLabel.textContent = 'Choisissez votre pack Sexting Live (Tarifs en €) :';
+          state.selectedPackage = SEXTING_PACKAGES[0];
+          renderPackages(SEXTING_PACKAGES);
+        }
+
+        updateWhatsappOutput();
+      }
+
+      function renderPackages(packages) {
+        const container = document.getElementById('packageOptionsGrid');
+        container.innerHTML = packages.map(pkg => {
+          const isSelected = state.selectedPackage && state.selectedPackage.id === pkg.id;
+          return `
+            <button type="button" data-pkg-id="${pkg.id}" class="pkg-option-btn text-left p-3 rounded-xl border transition cursor-pointer ${
+              isSelected
+                ? 'bg-champagne/15 border-champagne text-white'
+                : 'bg-obsidian/80 border-white/10 text-slate-300 hover:border-white/25'
+            }">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold">${pkg.title}</span>
+                <span class="text-xs font-bold text-champagnelight">${pkg.price} €</span>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-1">${pkg.desc}</p>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function updateWhatsappOutput() {
+        if (!state.activeModel || !state.selectedPackage) return;
+
+        document.getElementById('modalTotalPrice').textContent = `${state.selectedPackage.price} €`;
+
+        const note = document.getElementById('clientNoteInput').value.trim();
+        let message = '';
+
+        if (state.modalMode === 'rdv') {
+          const loc = document.getElementById('rdvLocationSelect').value;
+          const time = document.getElementById('rdvTimeSelect').value;
+          message = `Bonjour ${state.activeModel.name} 👋, je viens du site *The sexiest*. Je souhaite réserver un *Rendez-vous VIP* (${state.selectedPackage.title} - ${state.selectedPackage.price} €) à ${state.activeModel.city}.\n• Lieu : ${loc}\n• Créneau : ${time}${note ? `\n• Info : ${note}` : ''}`;
+        } else {
+          message = `Coucou ${state.activeModel.name} 🔥, je viens du site *The sexiest*. Je voudrais démarrer une session *Sexting Live* (${state.selectedPackage.title} - ${state.selectedPackage.price} €) maintenant.${note ? `\n• Prénom : ${note}` : ''}`;
+        }
+
+        document.getElementById('whatsappPreviewText').value = message;
+        const waUrl = `https://wa.me/${state.assignedPhoneRaw}?text=${encodeURIComponent(message)}`;
+        document.getElementById('btnLaunchWhatsapp').href = waUrl;
+      }
+
+      // 7. FAVORIS
+      function toggleFavorite(modelId) {
+        const idx = state.favorites.indexOf(modelId);
+        if (idx === -1) {
+          state.favorites.push(modelId);
+          showToast('Ajoutée à vos favoris ❤️');
+        } else {
+          state.favorites.splice(idx, 1);
+          showToast('Retirée de vos favoris');
+        }
+        document.getElementById('favCountBadge').textContent = state.favorites.length;
+        renderModels();
+        renderFavoritesList();
+      }
+
+      function renderFavoritesList() {
+        const container = document.getElementById('favoritesListContainer');
+        if (state.favorites.length === 0) {
+          container.innerHTML = `<p class="text-sm text-slate-400 text-center py-10">Vous n'avez pas encore enregistré de modèle en favori.</p>`;
+          return;
+        }
+        container.innerHTML = state.favorites.map(id => {
+          const m = MODELS.find(item => item.id === id);
+          if (!m) return '';
+          return `
+            <div class="p-3 rounded-2xl bg-obsidian/90 border border-white/10 flex items-center gap-3">
+              <img src="${m.photos[0]}" alt="${m.name}" class="w-14 h-14 rounded-xl object-cover" />
+              <div class="flex-1 min-w-0">
+                <p class="font-serif font-bold text-white truncate">${m.name}, ${m.age}</p>
+                <p class="text-xs text-slate-400">${m.city} • ${m.rate} € / h</p>
+              </div>
+              <button type="button" data-model-id="${m.id}" data-mode="rdv" class="fav-open-btn px-3 py-2 rounded-xl bg-champagne text-obsidian text-xs font-bold cursor-pointer">
+                Voir
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 8. INITIALISATION DES ÉVÉNEMENTS AU CHARGEMENT
+      document.addEventListener('DOMContentLoaded', () => {
+        renderModels();
+        renderGlobalReviews();
+
+        // Vérification 18+
+        document.getElementById('btnEnterSite').addEventListener('click', () => {
+          const gate = document.getElementById('ageGate');
+          if (gate) gate.remove();
+        });
+
+        document.getElementById('btnLeaveSite').addEventListener('click', () => {
+          document.getElementById('ageGate').classList.add('hidden');
+          document.getElementById('exitScreen').classList.remove('hidden');
+        });
+
+        document.getElementById('btnReopenGate').addEventListener('click', () => {
+          document.getElementById('exitScreen').classList.add('hidden');
+          document.getElementById('ageGate').classList.remove('hidden');
+        });
+
+        // Navigation & Hero
+        function resetAllFilters() {
+          state.city = 'all';
+          state.status = 'all';
+          state.search = '';
+          state.sort = 'featured';
+          document.getElementById('searchInput').value = '';
+          document.getElementById('sortSelect').value = 'featured';
+          updateFilterButtonsUI();
+          renderModels();
+        }
+
+        document.getElementById('btnLogoReset').addEventListener('click', () => {
+          resetAllFilters();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        document.getElementById('navCatalog').addEventListener('click', () => {
+          document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        document.getElementById('heroBtnBrowse').addEventListener('click', () => {
+          document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        document.getElementById('navReviews').addEventListener('click', () => {
+          document.getElementById('reviewsSection').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        function activateSextingFilter() {
+          state.status = 'sexting';
+          updateFilterButtonsUI();
+          renderModels();
+          document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        document.getElementById('navSexting').addEventListener('click', activateSextingFilter);
+        document.getElementById('heroBtnSexting').addEventListener('click', activateSextingFilter);
+
+        document.getElementById('navRules').addEventListener('click', () => {
+          openInfoModal('privacy');
+        });
+
+        // Recherche, Tri & Filtres
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+          state.search = e.target.value;
+          renderModels();
+        });
+
+        document.getElementById('sortSelect').addEventListener('change', (e) => {
+          state.sort = e.target.value;
+          renderModels();
+        });
+
+        document.getElementById('btnResetFilters').addEventListener('click', resetAllFilters);
+        document.getElementById('btnEmptyReset').addEventListener('click', resetAllFilters);
+
+        function updateFilterButtonsUI() {
+          document.querySelectorAll('.status-btn').forEach(btn => {
+            const active = btn.dataset.status === state.status;
+            btn.className = active
+              ? 'status-btn min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-champagne text-obsidian transition cursor-pointer'
+              : 'status-btn min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition cursor-pointer';
+          });
+
+          document.querySelectorAll('.city-btn').forEach(btn => {
+            const active = btn.dataset.city === state.city;
+            btn.className = active
+              ? 'city-btn shrink-0 min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-obsidian transition cursor-pointer'
+              : 'city-btn shrink-0 min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition cursor-pointer';
+          });
+        }
+
+        document.querySelectorAll('.status-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.status = btn.dataset.status;
+            updateFilterButtonsUI();
+            renderModels();
+          });
+        });
+
+        document.querySelectorAll('.city-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.city = btn.dataset.city;
+            updateFilterButtonsUI();
+            renderModels();
+          });
+        });
+
+        // Délégation de clics sur la grille des modèles (Favoris, Carrousel photos, Ouverture Modale)
+        document.getElementById('modelsGrid').addEventListener('click', (e) => {
+          const slideBtn = e.target.closest('.btn-card-slide');
+          if (slideBtn) {
+            const id = slideBtn.dataset.slideId;
+            const dir = parseInt(slideBtn.dataset.dir, 10);
+            const m = MODELS.find(item => item.id === id);
+            if (m) {
+              const cur = state.cardPhotoIndex[id] || 0;
+              state.cardPhotoIndex[id] = (cur + dir + m.photos.length) % m.photos.length;
+              renderModels();
+            }
+            return;
+          }
+
+          const dotBtn = e.target.closest('.btn-card-dot');
+          if (dotBtn) {
+            const id = dotBtn.dataset.dotId;
+            const idx = parseInt(dotBtn.dataset.dotIdx, 10);
+            state.cardPhotoIndex[id] = idx;
+            renderModels();
+            return;
+          }
+
+          const favBtn = e.target.closest('.btn-toggle-fav');
+          if (favBtn) {
+            toggleFavorite(favBtn.dataset.favId);
+            return;
+          }
+
+          const openBtn = e.target.closest('.btn-open-modal');
+          if (openBtn) {
+            openBookingModal(openBtn.dataset.modelId, openBtn.dataset.mode);
+          }
+        });
+
+        // Carrousel dans la modale
+        document.getElementById('modalPrevPhoto').addEventListener('click', () => {
+          if (!state.activeModel) return;
+          const len = state.activeModel.photos.length;
+          state.modalPhotoIdx = (state.modalPhotoIdx - 1 + len) % len;
+          updateModalCarousel();
+        });
+
+        document.getElementById('modalNextPhoto').addEventListener('click', () => {
+          if (!state.activeModel) return;
+          const len = state.activeModel.photos.length;
+          state.modalPhotoIdx = (state.modalPhotoIdx + 1) % len;
+          updateModalCarousel();
+        });
+
+        document.getElementById('modalPhotoDots').addEventListener('click', (e) => {
+          const dot = e.target.closest('.modal-dot-btn');
+          if (!dot) return;
+          state.modalPhotoIdx = parseInt(dot.dataset.modalDot, 10);
+          updateModalCarousel();
+        });
+
+        // Contrôles dans la modale de réservation
+        document.getElementById('btnCloseBookingModal').addEventListener('click', () => {
+          document.getElementById('bookingModal').classList.add('hidden');
+        });
+
+        document.getElementById('tabRdv').addEventListener('click', () => setModalMode('rdv'));
+        document.getElementById('tabSexting').addEventListener('click', () => setModalMode('sexting'));
+
+        document.getElementById('packageOptionsGrid').addEventListener('click', (e) => {
+          const pkgBtn = e.target.closest('.pkg-option-btn');
+          if (!pkgBtn) return;
+          const pkgId = pkgBtn.dataset.pkgId;
+          const list = state.modalMode === 'rdv' ? getRdvPackages(state.activeModel.rate) : SEXTING_PACKAGES;
+          const found = list.find(p => p.id === pkgId);
+          if (found) {
+            state.selectedPackage = found;
+            renderPackages(list);
+            updateWhatsappOutput();
+          }
+        });
+
+        document.getElementById('rdvLocationSelect').addEventListener('change', updateWhatsappOutput);
+        document.getElementById('rdvTimeSelect').addEventListener('change', updateWhatsappOutput);
+        document.getElementById('clientNoteInput').addEventListener('input', updateWhatsappOutput);
+
+        // Changement discret d'un numéro aléatoire à chaque clic sur Continuer sur WhatsApp
+        document.getElementById('btnLaunchWhatsapp').addEventListener('click', () => {
+          state.assignedPhoneRaw = pickRandomPhoneRaw();
+          updateWhatsappOutput();
+        });
+
+        document.getElementById('btnCopyWhatsappMsg').addEventListener('click', () => {
+          const text = document.getElementById('whatsappPreviewText').value;
+          copyTextSafe(text);
+          showToast('Message copié dans le presse-papiers !');
+        });
+
+        // Favoris Drawer
+        document.getElementById('btnOpenFavorites').addEventListener('click', () => {
+          renderFavoritesList();
+          document.getElementById('favoritesDrawer').classList.remove('hidden');
+        });
+
+        document.getElementById('btnCloseFavorites').addEventListener('click', () => {
+          document.getElementById('favoritesDrawer').classList.add('hidden');
+        });
+
+        document.getElementById('favoritesListContainer').addEventListener('click', (e) => {
+          const btn = e.target.closest('.fav-open-btn');
+          if (!btn) return;
+          document.getElementById('favoritesDrawer').classList.add('hidden');
+          openBookingModal(btn.dataset.modelId, btn.dataset.mode);
+        });
+
+        // Modale Candidature Modèle
+        document.getElementById('btnApplyModel').addEventListener('click', () => {
+          document.getElementById('applyModal').classList.remove('hidden');
+        });
+
+        document.getElementById('btnCloseApply').addEventListener('click', () => {
+          document.getElementById('applyModal').classList.add('hidden');
+        });
+
+        document.getElementById('btnSubmitApply').addEventListener('click', () => {
+          const name = document.getElementById('applyName').value.trim() || 'Nouveau modèle';
+          const age = document.getElementById('applyAge').value.trim() || '18+';
+          const city = document.getElementById('applyCity').value.trim() || 'Europe';
+          const service = document.getElementById('applyService').value;
+          const randomNum = pickRandomPhoneRaw();
+          const msg = `Bonjour l'équipe *The sexiest* ✨, je souhaite postuler en tant que modèle en Europe.\n• Prénom : ${name}\n• Âge : ${age}\n• Ville : ${city}\n• Formule : ${service}`;
+          window.open(`https://wa.me/${randomNum}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+          document.getElementById('applyModal').classList.add('hidden');
+        });
+
+        // Modales Informations Pied de Page
+        function openInfoModal(key) {
+          const info = INFO_CONTENT[key];
+          if (!info) return;
+          document.getElementById('infoModalTitle').textContent = info.title;
+          document.getElementById('infoModalBody').innerHTML = info.body;
+          document.getElementById('infoModal').classList.remove('hidden');
+        }
+
+        document.querySelectorAll('.info-modal-btn').forEach(btn => {
+          btn.addEventListener('click', () => openInfoModal(btn.dataset.info));
+        });
+
+        document.getElementById('btnCloseInfo').addEventListener('click', () => {
+          document.getElementById('infoModal').classList.add('hidden');
+        });
+        document.getElementById('btnOkInfo').addEventListener('click', () => {
+          document.getElementById('infoModal').classList.add('hidden');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
